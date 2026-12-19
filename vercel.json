@@ -1,40 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "frontend": {
-      "root": "frontend",
-      "framework": "vite",
-      "rewrites": [
-        {
-          "source": "/(.*)",
-          "destination": "/index.html"
-        }
-      ]
-    },
-    "backend": {
-      "root": "backend",
-      "framework": "express",
-      "entrypoint": "src/index.ts",
-      "functions": {
-        "src/index.ts": {
-          "includeFiles": "{package.json,node_modules/**,dist/**}"
-        }
-      },
-      "buildCommand": "npm run build && npm prune --omit=dev"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
-    },
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "frontend"
-      }
-    }
-  ]
+  "framework": null,
+  "installCommand": "npm ci --prefix frontend && npm ci --prefix backend",
+  "buildCommand": "npm --prefix frontend run build && npm --prefix backend run build && npm --prefix backend prune --omit=dev && node scripts/vercel-build.cjs"
 }
