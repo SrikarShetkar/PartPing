@@ -17,9 +17,10 @@
       "entrypoint": "src/index.ts",
       "functions": {
         "src/index.ts": {
-          "includeFiles": "package.json"
+          "includeFiles": "{package.json,node_modules/**,dist/**}"
         }
-      }
+      },
+      "buildCommand": "npm run build && npm prune --omit=dev"
     }
   },
   "rewrites": [
