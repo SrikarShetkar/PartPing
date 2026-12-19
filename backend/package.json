@@ -3,9 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "description": "PartPing API foundation (Phase 1)",
-  "type": "module",
+  "type": "commonjs",
   "engines": {
-    "node": ">=20.11"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
